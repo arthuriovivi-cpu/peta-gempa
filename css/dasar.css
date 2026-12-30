@@ -1,0 +1,177 @@
+@font-face {
+  font-family: Geologica;
+  src: url("../assets/fonts/geologica.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --tinta: #12203f;
+  --lembut: #465372;
+  --garis: #dde5ee;
+  --kertas: #fff;
+  --karang: #d42a50; /* satu-satunya warna aksen */
+  --karang-tua: #b01c40;
+  --meja: #0d62b4;
+  --tepi: 16px;
+  --kolom: 384px;
+  --kop: 68px; /* tinggi kop dan lembar bawah, diperbarui js/main.js */
+  --bawah: 164px;
+  --tajam: "SHRP" 100;
+  --lembaran: 0 5px 0 #d2f7e8, 0 10px 0 #5fccd3, 0 24px 44px rgb(6 32 72 / 0.34);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  overflow: hidden;
+  background: var(--meja);
+  color: var(--tinta);
+  font:
+    400 1rem/1.5 Geologica,
+    system-ui,
+    sans-serif;
+  font-synthesis: none;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-variation-settings: var(--tajam);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+  touch-action: manipulation;
+}
+
+a {
+  color: var(--tinta);
+  text-decoration-color: var(--karang);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* cincin fokus dua warna, terlihat di atas kertas maupun peta */
+:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px #fff;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lompat {
+  position: fixed;
+  z-index: 90;
+  top: 10px;
+  left: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--tinta);
+  color: #fff;
+  transform: translateY(-200%);
+}
+.lompat:focus {
+  transform: none;
+}
+
+.lembar {
+  background: var(--kertas);
+  border-radius: 20px;
+  box-shadow: var(--lembaran);
+}
+
+.tautan {
+  position: relative;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-decoration-color: var(--karang);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.tautan::after {
+  content: "";
+  position: absolute;
+  inset: -12px -8px;
+}
+.tautan:hover {
+  color: var(--karang-tua);
+}
+
+.kecil {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--lembut);
+}
+
+.tanpa-skrip {
+  position: fixed;
+  z-index: 99;
+  inset: auto 16px 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

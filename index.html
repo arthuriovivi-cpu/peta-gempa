@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Lindu, peta gempa terkini di Indonesia</title>
+    <meta
+      name="description"
+      content="Gempa terkini dari BMKG di atas peta kertas berlapis. Putar gelombangnya, belah buminya, dan lihat kapan getarannya sampai di kotamu."
+    />
+    <meta name="theme-color" content="#0d62b4" />
+    <meta property="og:title" content="Lindu, peta gempa terkini di Indonesia" />
+    <meta
+      property="og:description"
+      content="Lihat gempa terakhir dari BMKG, putar gelombangnya, dan belah buminya sampai ke pusat gempa."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://arthuriovivi-cpu.github.io/peta-gempa/" />
+    <meta
+      property="og:image"
+      content="https://arthuriovivi-cpu.github.io/peta-gempa/docs/bagikan.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/ikon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/geologica.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="css/dasar.css" />
+    <link rel="stylesheet" href="css/peta.css" />
+    <link rel="stylesheet" href="css/lembar.css" />
+    <script src="vendor/leaflet/leaflet.js" defer></script>
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body class="memuat">
+    <a class="lompat" href="#daftar">Langsung ke daftar gempa</a>
+
+    <div
+      id="peta"
+      role="region"
+      aria-label="Peta gempa. Geser dengan tombol panah, perbesar dengan tombol tambah dan kurang."
+    ></div>
+    <svg id="benang" class="benang" aria-hidden="true"></svg>
+    <div id="irisan" class="irisan" aria-hidden="true"></div>
+    <p id="cerita" class="cerita" role="status"></p>
+
+    <header class="lembar kop">
+      <h1>Lindu</h1>
+      <button type="button" id="buka-cara" class="tautan">Cara baca</button>
+      <p id="segar" class="segar">Gempa terkini di Indonesia</p>
+    </header>
+
+    <main id="isi" class="isi">
+      <div class="alat" role="group" aria-label="Kendali peta">
+        <button type="button" id="dekat" class="bulat" aria-label="Perbesar peta">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        </button>
+        <button type="button" id="jauh" class="bulat" aria-label="Perkecil peta">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
+        </button>
+        <button type="button" id="putar-kiri" class="bulat" aria-label="Putar potongan ke kiri">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5v5h5M4.6 10a8.2 8.2 0 1 1-.4 4.5" />
+          </svg>
+        </button>
+        <button type="button" id="putar-kanan" class="bulat" aria-label="Putar potongan ke kanan">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 5v5h-5M19.4 10a8.2 8.2 0 1 0 .4 4.5" />
+          </svg>
+        </button>
+        <button type="button" id="semua" class="bulat" aria-label="Lihat seluruh Indonesia">
+          Indonesia
+        </button>
+        <button
+          type="button"
+          id="jejak"
+          class="bulat"
+          aria-pressed="false"
+          aria-label="Sejak 1970, tampilkan semua gempa M 5 ke atas"
+        >
+          Sejak 1970
+        </button>
+      </div>
+
+      <div id="legenda" class="legenda" role="status"></div>
+
+      <section id="pita" class="lembar pita" aria-labelledby="judul-pita">
+        <div class="pita-atas">
+          <h2 id="judul-pita">Gempa terkini</h2>
+          <div class="saring" role="group" aria-label="Saring gempa">
+            <button type="button" data-saring="semua" aria-pressed="true">Semua</button>
+            <button type="button" data-saring="dirasakan" aria-pressed="false">Dirasakan</button>
+            <button type="button" data-saring="m5" aria-pressed="false">M 5 ke atas</button>
+          </div>
+          <div class="panah">
+            <button type="button" id="mundur" aria-label="Gempa sebelumnya">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" /></svg>
+            </button>
+            <button type="button" id="maju" aria-label="Gempa berikutnya">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6" /></svg>
+            </button>
+          </div>
+        </div>
+        <ol id="daftar" class="rel" tabindex="-1"></ol>
+      </section>
+
+      <section id="pemutar" class="lembar pemutar" aria-label="Pemutar gelombang" hidden></section>
+
+      <article
+        id="kartu"
+        class="lembar kartu"
+        aria-label="Gempa yang dipilih"
+        tabindex="-1"
+      ></article>
+    </main>
+
+    <div id="kabar" class="kabar" role="status"></div>
+    <dialog id="cara" class="lembar cara" aria-labelledby="judul-cara"></dialog>
+    <dialog id="cari" class="lembar cari" aria-labelledby="judul-cari"></dialog>
+
+    <noscript>
+      <p class="tanpa-skrip">
+        Peta ini butuh JavaScript. Data gempa terkini juga bisa dibaca di
+        <a href="https://www.bmkg.go.id/gempabumi">situs BMKG</a>.
+      </p>
+    </noscript>
+  </body>
+</html>
