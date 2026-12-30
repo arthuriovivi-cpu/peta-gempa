@@ -51,7 +51,7 @@
   overflow: hidden auto;
   overscroll-behavior: contain;
   padding: 18px 22px 20px;
-  scrollbar-width: thin;
+  scrollbar-width: none; /* tandanya pudaran di bawah; bilah gulir Windows menabrak sudutnya */
 }
 .kartu:focus {
   outline: none;
@@ -759,6 +759,17 @@ dialog.lembar {
   color: inherit;
   overflow: hidden auto;
   overscroll-behavior: contain;
+}
+dialog.lembar::-webkit-scrollbar {
+  width: 14px;
+}
+dialog.lembar::-webkit-scrollbar-track {
+  margin: 14px 0;
+}
+dialog.lembar::-webkit-scrollbar-thumb {
+  border: 4px solid transparent;
+  border-radius: 7px;
+  background: #b4c2d6 content-box;
 }
 dialog::backdrop {
   background: rgb(8 30 70 / 0.5);

@@ -171,7 +171,7 @@ export function buatBelah({ peta, lapis, irisan, benang, cerita, kota, ruang, sa
 
   // nama tiap lempeng ditulis di atas pitanya, di bagian yang tebal dan paling lurus
   const taruhNamaLempeng = (diMuka) => {
-    const separuh = 62; // setengah panjang tulisannya
+    const separuh = 70; // setengah panjang tulisannya
     const arah = [Math.cos(k.putar), Math.sin(k.putar)];
     const skalaKm = pxKm();
     const di = (u) => [
@@ -179,7 +179,7 @@ export function buatBelah({ peta, lapis, irisan, benang, cerita, kota, ruang, sa
       keY(gempa.lintang) + (arah[1] * u) / k.skala,
     ];
     const terbaik = [];
-    for (let u = -k.jari + separuh + 84; u <= k.jari - separuh - 8; u += 12) {
+    for (let u = -k.jari + separuh + 76; u <= k.jari * 0.95 - separuh; u += 12) {
       const [kiri, tengah, kanan] = [u - separuh, u, u + separuh].map((v) =>
         lapis.lempeng(...di(v)),
       );
